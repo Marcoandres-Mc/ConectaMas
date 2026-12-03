@@ -13,6 +13,24 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <link rel="stylesheet" href="./public/assets/styles/styles.css">
+
+  <style>
+    /* Imágenes de comunidades */
+    .community__img {
+      display: block;
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    /* Google Maps */
+    .map-embed__tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#inicio">Saltar al contenido</a>
@@ -149,16 +167,21 @@
             <a href="#hobbies" class="btn btn--primary">Explorar el mapa</a>
           </div>
 
-          <div class="map map-grid" id="mapBox">
-            <button class="pin pin--blue" style="top:28%;left:18%" data-title="Torneo de ajedrez" data-info="Sábado 4:00 pm · Parque Kennedy" aria-label="Evento: Torneo de ajedrez"></button>
-            <button class="pin pin--green" style="top:62%;left:35%" data-title="Cerámica Taller Lima" data-info="Negocio · 2×1 hasta el 30/10" aria-label="Negocio: Cerámica Taller Lima"></button>
-            <button class="pin pin--yellow" style="top:44%;left:56%" data-title="Clase de guitarra" data-info="Mañana 6:00 pm · Barranco" aria-label="Experto: Clase de guitarra"></button>
-            <button class="pin pin--red" style="top:20%;left:80%" data-title="Punto de encuentro" data-info="Parque de la Exposición" aria-label="Punto de interés"></button>
-            <div class="map__card" id="mapCard" aria-live="polite">
-              <strong id="mapCardTitle">Clase de guitarra</strong>
-              <small id="mapCardInfo">Mañana 6:00 pm · Barranco</small>
-              <a href="#comunidades">Ver más</a>
+          <div class="map-embed" id="mapBox">
+            <div class="map-embed__tabs" role="group" aria-label="Lugares en el mapa">
+              <button class="chip is-active" data-place="Parque Kennedy, Miraflores, Lima">Torneo de ajedrez</button>
+              <button class="chip" data-place="Barranco, Lima">Clase de guitarra</button>
+              <button class="chip" data-place="Parque de la Exposición, Lima">Punto de encuentro</button>
             </div>
+            <iframe
+              id="gmap"
+              title="Mapa de actividades en Lima"
+              src="https://www.google.com/maps?q=Parque+Kennedy,+Miraflores,+Lima&output=embed"
+              width="100%" height="380"
+              style="border:0;border-radius:16px"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>
         </div>
       </div>
@@ -171,7 +194,7 @@
 
         <div class="grid grid--3" id="communityGrid">
           <article class="card community" data-hobby="Deportes">
-            <div class="community__banner community__banner--blue"></div>
+            <img class="community__img" src="./public/imagenes/cancha_futsala.jpg" alt="Cancha de futsal" loading="lazy">
             <div class="community__body">
               <h3>Futsal Lima Sur</h3>
               <p class="small muted">1.2 mil miembros · Fútbol</p>
@@ -179,7 +202,7 @@
             </div>
           </article>
           <article class="card community" data-hobby="Música">
-            <div class="community__banner community__banner--green"></div>
+            <img class="community__img" src="./public/imagenes/clase__guitarra.jpg" alt="Clase de guitarra" loading="lazy">
             <div class="community__body">
               <h3>Guitarra para principiantes</h3>
               <p class="small muted">640 miembros · Música</p>
@@ -187,10 +210,10 @@
             </div>
           </article>
           <article class="card community" data-hobby="Coleccionismo">
-            <div class="community__banner community__banner--yellow"></div>
+            <img class="community__img" src="./public/imagenes/coleccionista.jpg" alt="Colección de figuras" loading="lazy">
             <div class="community__body">
               <h3>Coleccionistas de figuras</h3>
-              <p class="small muted">198 miembros de la comunidad de Coleccionismo</p>>
+              <p class="small muted">198 miembros de la comunidad de Coleccionismo</p>
               <button class="btn btn--outline btn--sm">Unirme</button>
             </div>
           </article>
@@ -443,6 +466,21 @@
       <p class="form__ok" id="signupOk" role="status" hidden><i class="fa-solid fa-circle-check"></i> ¡Listo! Tu cuenta de ejemplo fue creada.</p>
     </form>
   </dialog>
+
+  <!-- Google Maps: cambia el lugar según el botón elegido -->
+  <script>
+    (function () {
+      var gmap = document.getElementById('gmap');
+      var tabs = document.querySelectorAll('.map-embed__tabs .chip');
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          tabs.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          gmap.src = 'https://www.google.com/maps?q=' + encodeURIComponent(btn.dataset.place) + '&output=embed';
+        });
+      });
+    })();
+  </script>
 
   <script src="./public/assets/scripts/main.js"></script>
 </body>

@@ -1,4 +1,3 @@
-
 :root {
 
   --blue: #0B4DA2;
@@ -238,10 +237,28 @@ button.pin:hover, button.pin.is-active { transform: translate(-50%, -50%) scale(
 .map__card a { font-size: 12px; font-weight: 600; text-decoration: none; margin-top: 4px; }
 .map__card a:hover { text-decoration: underline; color: var(--blue-light); }
 
-.community { padding: 0; overflow: hidden; display: flex; flex-direction: column; transition: transform var(--transition), box-shadow var(--transition); }
-.community:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
-.community.is-dimmed { opacity: .65; }
-.community.is-match { outline: 2px solid var(--blue); }
+/* Google Maps embebido */
+.map-embed__tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+
+/* Comunidades: todas iguales; al pasar el mouse se "selecciona" la tarjeta */
+.community {
+  padding: 0; overflow: hidden; display: flex; flex-direction: column;
+  outline: 2px solid transparent; outline-offset: 0;
+  transition: transform var(--transition), box-shadow var(--transition), outline-color var(--transition);
+}
+.community:hover,
+.community:focus-within {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  outline-color: var(--blue);
+}
+/* Anula el efecto de desvanecido/seleccionado que aplica main.js al filtrar */
+.community.is-dimmed { opacity: 1; }
+.community.is-match { outline-color: transparent; }
+.community.is-match:hover,
+.community.is-match:focus-within { outline-color: var(--blue); }
+
+.community__img { display: block; width: 100%; height: 160px; object-fit: cover; }
 .community__banner { height: 96px; margin: var(--space-md) var(--space-md) 0; border-radius: var(--radius); }
 .community__banner--blue { background: linear-gradient(135deg, #0B4DA2, #3F7BD0); }
 .community__banner--green { background: linear-gradient(135deg, #157A52, #5BC49A); }
