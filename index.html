@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ConectaMás | Encuentra a tu gente. Vive tu hobby.</title>
   <meta name="description" content="ConectaMás conecta a personas, comunidades, negocios y expertos que comparten tu pasión, cerca de ti y en tiempo real.">
+  <meta name="theme-color" content="#0B4DA2">
+  <meta property="og:title" content="ConectaMás | Encuentra a tu gente. Vive tu hobby.">
+  <meta property="og:description" content="Personas, comunidades, negocios y expertos que comparten tu pasión.">
+  <meta property="og:type" content="website">
   <link rel="icon" href="./public/assets/favicon.ico" sizes="any">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,27 +17,10 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <link rel="stylesheet" href="./public/assets/styles/styles.css">
-
-  <style>
-    /* Imágenes de comunidades */
-    .community__img {
-      display: block;
-      width: 100%;
-      height: 160px;
-      object-fit: cover;
-    }
-
-    /* Google Maps */
-    .map-embed__tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-  </style>
+  <link rel="stylesheet" href="./public/assets/styles/sprint2.css">
 </head>
 <body>
-  <a class="skip-link" href="#inicio">Saltar al contenido</a>
+  <a class="skip-link" href="#inicio" id="skipLink">Saltar al contenido</a>
 
   <header class="navbar" id="navbar">
     <div class="navbar__inner">
@@ -49,19 +36,21 @@
         <a href="#negocios" class="menu__link">Para negocios</a>
         <a href="#planes" class="menu__link">Planes</a>
         <a href="#nosotros" class="menu__link">Nosotros</a>
+        <button type="button" class="menu__link menu__login" data-open-login>Iniciar sesión</button>
       </nav>
 
       <div class="navbar__actions">
-        <a href="#contacto" class="link-text">Iniciar sesión</a>
-        <button class="btn btn--primary" data-open-signup>Crear cuenta</button>
+        <button type="button" class="link-text link-btn" data-open-login>Iniciar sesión</button>
+        <button type="button" class="btn btn--primary" data-open-signup id="signupBtn">Crear cuenta</button>
         <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
-          <i class="fa-solid fa-bars"></i>
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
         </button>
       </div>
     </div>
   </header>
 
-  <main>
+  <!-- ============ LANDING ============ -->
+  <main id="landing" class="view" tabindex="-1">
 
     <section class="hero" id="inicio">
       <span class="blob blob--blue"></span>
@@ -75,7 +64,7 @@
           <p class="lead">ConectaMás te acerca a personas, comunidades, negocios y expertos que comparten tu pasión, cerca de ti y en tiempo real.</p>
           <div class="hero__cta">
             <button class="btn btn--primary btn--lg" data-open-signup>Crear mi cuenta gratis</button>
-            <a href="#mapa" class="btn btn--outline btn--lg">Ver actividades cerca de mí</a>
+            <a href="#explorar" class="btn btn--outline btn--lg">Ver actividades cerca de mí</a>
           </div>
           <p class="small muted">Sin tarjeta de crédito · Tú decides cuándo compartir tu ubicación.</p>
         </div>
@@ -117,15 +106,15 @@
 
         <div class="grid grid--3 benefits">
           <article class="card benefit">
-            <span class="benefit__icon benefit__icon--blue"><i class="fa-solid fa-check"></i></span>
+            <span class="benefit__icon benefit__icon--blue"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
             <div><h3>Perfiles verificados</h3><p>Sabes con quién te juntas.</p></div>
           </article>
           <article class="card benefit">
-            <span class="benefit__icon benefit__icon--green"><i class="fa-solid fa-star"></i></span>
+            <span class="benefit__icon benefit__icon--green"><i class="fa-solid fa-star" aria-hidden="true"></i></span>
             <div><h3>Reseñas reales</h3><p>Opiniones de quienes ya fueron.</p></div>
           </article>
           <article class="card benefit">
-            <span class="benefit__icon benefit__icon--navy"><i class="fa-solid fa-location-dot"></i></span>
+            <span class="benefit__icon benefit__icon--navy"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span>
             <div><h3>Ubicación opcional</h3><p>Tú controlas qué compartes.</p></div>
           </article>
         </div>
@@ -160,18 +149,18 @@
             <span class="pill pill--yellow">Mapa en tiempo real</span>
             <h2 class="h1">Entérate hoy de lo que pasa a tu alrededor</h2>
             <ul class="checklist">
-              <li><i class="fa-solid fa-check"></i> Filtra por hobby, nivel y distancia.</li>
-              <li><i class="fa-solid fa-check"></i> Eventos, negocios y expertos en un solo mapa.</li>
-              <li><i class="fa-solid fa-check"></i> Ubicación exacta visible solo para participantes.</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Filtra por hobby, nivel y distancia.</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Eventos, negocios y expertos en un solo mapa.</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Ubicación exacta visible solo para participantes.</li>
             </ul>
-            <a href="#hobbies" class="btn btn--primary">Explorar el mapa</a>
+            <a href="#explorar" class="btn btn--primary">Explorar el mapa</a>
           </div>
 
           <div class="map-embed" id="mapBox">
             <div class="map-embed__tabs" role="group" aria-label="Lugares en el mapa">
-              <button class="chip is-active" data-place="Parque Kennedy, Miraflores, Lima">Torneo de ajedrez</button>
-              <button class="chip" data-place="Barranco, Lima">Clase de guitarra</button>
-              <button class="chip" data-place="Parque de la Exposición, Lima">Punto de encuentro</button>
+              <button class="chip is-active" data-place="Parque Kennedy, Miraflores, Lima" aria-pressed="true">Torneo de ajedrez</button>
+              <button class="chip" data-place="Barranco, Lima" aria-pressed="false">Clase de guitarra</button>
+              <button class="chip" data-place="Parque de la Exposición, Lima" aria-pressed="false">Punto de encuentro</button>
             </div>
             <iframe
               id="gmap"
@@ -194,27 +183,59 @@
 
         <div class="grid grid--3" id="communityGrid">
           <article class="card community" data-hobby="Deportes">
-            <img class="community__img" src="./public/imagenes/cancha_futsala.jpg" alt="Cancha de futsal" loading="lazy">
+            <img class="community__img" src="./public/imagenes/cancha_futsala.jpg" alt="Cancha de futsal" width="400" height="160" loading="lazy">
             <div class="community__body">
               <h3>Futsal Lima Sur</h3>
               <p class="small muted">1.2 mil miembros · Fútbol</p>
-              <button class="btn btn--outline btn--sm">Unirme</button>
+              <button class="btn btn--outline btn--sm" data-join="Futsal Lima Sur" aria-pressed="false">Unirme</button>
             </div>
           </article>
           <article class="card community" data-hobby="Música">
-            <img class="community__img" src="./public/imagenes/clase__guitarra.jpg" alt="Clase de guitarra" loading="lazy">
+            <img class="community__img" src="./public/imagenes/clase__guitarra.jpg" alt="Clase de guitarra" width="400" height="160" loading="lazy">
             <div class="community__body">
               <h3>Guitarra para principiantes</h3>
               <p class="small muted">640 miembros · Música</p>
-              <button class="btn btn--outline btn--sm">Unirme</button>
+              <button class="btn btn--outline btn--sm" data-join="Guitarra para principiantes" aria-pressed="false">Unirme</button>
             </div>
           </article>
           <article class="card community" data-hobby="Coleccionismo">
-            <img class="community__img" src="./public/imagenes/coleccionista.jpg" alt="Colección de figuras" loading="lazy">
+            <img class="community__img" src="./public/imagenes/coleccionista.jpg" alt="Colección de figuras" width="400" height="160" loading="lazy">
             <div class="community__body">
               <h3>Coleccionistas de figuras</h3>
-              <p class="small muted">198 miembros de la comunidad de Coleccionismo</p>
-              <button class="btn btn--outline btn--sm">Unirme</button>
+              <p class="small muted">198 miembros · Coleccionismo</p>
+              <button class="btn btn--outline btn--sm" data-join="Coleccionistas de figuras" aria-pressed="false">Unirme</button>
+            </div>
+          </article>
+          <article class="card community" data-hobby="Arte">
+            <img class="community__img" src="./public/imagenes/acuarela.jpg" alt="Acuarela en Surco" width="400" height="160" loading="lazy">
+            <div class="community__body">
+              <h3>Acuarela en Surco</h3>
+              <p class="small muted">320 miembros · Arte y manualidades</p>
+              <button class="btn btn--outline btn--sm" data-join="Acuarela en Surco" aria-pressed="false">Unirme</button>
+            </div>
+          </article>
+          <article class="card community" data-hobby="Gastronomía">
+            <img class="community__img" src="./public/imagenes/cocina.jpg" alt="Cocina criolla para todos" width="400" height="160" loading="lazy">
+            <div class="community__body">
+              <h3>Cocina criolla para todos</h3>
+              <p class="small muted">870 miembros · Gastronomía</p>
+              <button class="btn btn--outline btn--sm" data-join="Cocina criolla para todos" aria-pressed="false">Unirme</button>
+            </div>
+          </article>
+          <article class="card community" data-hobby="Tecnología">
+            <img class="community__img" src="./public/imagenes/dev.jpg" alt="Lima Devs" width="400" height="160" loading="lazy">
+            <div class="community__body">
+              <h3>Lima Devs</h3>
+              <p class="small muted">2.1 mil miembros · Tecnología</p>
+              <button class="btn btn--outline btn--sm" data-join="Lima Devs" aria-pressed="false">Unirme</button>
+            </div>
+          </article>
+          <article class="card community" data-hobby="Videojuegos">
+            <img class="community__img" src="./public/imagenes/gamers.jpg" alt="Gamers Lima" width="400" height="160" loading="lazy">
+            <div class="community__body">
+              <h3>Gamers Lima</h3>
+              <p class="small muted">1.5 mil miembros · Videojuegos</p>
+              <button class="btn btn--outline btn--sm" data-join="Gamers Lima" aria-pressed="false">Unirme</button>
             </div>
           </article>
         </div>
@@ -231,21 +252,24 @@
             <span class="pill pill--yellow">Para negocios</span>
             <h3 class="h2">Llega a quienes quieren lo que ofreces</h3>
             <ul class="checklist checklist--green">
-              <li><i class="fa-solid fa-check"></i> Publica talleres, eventos y productos.</li>
-              <li><i class="fa-solid fa-check"></i> Segmenta por hobby, nivel y zona.</li>
-              <li><i class="fa-solid fa-check"></i> Recibe reseñas verificadas.</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Publica talleres, eventos y productos.</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Segmenta por hobby, nivel y zona.</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Recibe reseñas verificadas.</li>
             </ul>
-            <a href="#contacto" class="btn btn--green">Registrar mi negocio</a>
+            <div class="hero__cta">
+              <button class="btn btn--green" data-open-signup data-type="negocio">Registrar mi negocio</button>
+              <a href="#panel" class="btn btn--outline">Ver panel de negocios</a>
+            </div>
           </article>
           <article class="card offer">
             <span class="pill pill--yellow">Para expertos</span>
             <h3 class="h2">Llena tu agenda con alumnos interesados</h3>
             <ul class="checklist checklist--green">
-              <li><i class="fa-solid fa-check"></i> Muestra tu experiencia y tus precios.</li>
-              <li><i class="fa-solid fa-check"></i> Gestiona horarios y reservas.</li>
-              <li><i class="fa-solid fa-check"></i> Recibe el temario del alumno antes de la clase.</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Muestra tu experiencia y tus precios.</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Gestiona horarios y reservas.</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Recibe el temario del alumno antes de la clase.</li>
             </ul>
-            <a href="#contacto" class="btn btn--green">Crear mi perfil</a>
+            <button class="btn btn--green" data-open-signup data-type="experto">Crear mi perfil</button>
           </article>
         </div>
       </div>
@@ -262,11 +286,11 @@
             <p class="plan__price">S/ 0</p>
             <p class="small muted">para siempre</p>
             <ul class="plan__list">
-              <li><i class="fa-solid fa-check"></i> Mapa de actividades</li>
-              <li><i class="fa-solid fa-check"></i> Únete a comunidades</li>
-              <li><i class="fa-solid fa-check"></i> Chat de grupo</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Mapa de actividades</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Únete a comunidades</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Chat de grupo</li>
             </ul>
-            <button class="btn btn--outline btn--block" data-open-signup>Empieza gratis</button>
+            <button class="btn btn--outline btn--block" data-open-signup data-type="persona">Empieza gratis</button>
           </article>
 
           <article class="card plan plan--featured">
@@ -275,11 +299,11 @@
             <p class="plan__price">S/ 29</p>
             <p class="small muted">por mes</p>
             <ul class="plan__list">
-              <li><i class="fa-solid fa-check"></i> Publicaciones segmentadas</li>
-              <li><i class="fa-solid fa-check"></i> Panel de visitas y reservas</li>
-              <li><i class="fa-solid fa-check"></i> Reseñas verificadas</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Publicaciones segmentadas</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Panel de visitas y reservas</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Reseñas verificadas</li>
             </ul>
-            <a href="#contacto" class="btn btn--primary btn--block">Probar el plan Negocio</a>
+            <button class="btn btn--primary btn--block" data-open-signup data-type="negocio">Probar el plan Negocio</button>
           </article>
 
           <article class="card plan">
@@ -287,11 +311,11 @@
             <p class="plan__price">Comisión</p>
             <p class="small muted">por clase</p>
             <ul class="plan__list">
-              <li><i class="fa-solid fa-check"></i> Perfil con calendario</li>
-              <li><i class="fa-solid fa-check"></i> Reservas y pagos</li>
-              <li><i class="fa-solid fa-check"></i> Temario del alumno</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Perfil con calendario</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Reservas y pagos</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Temario del alumno</li>
             </ul>
-            <a href="#contacto" class="btn btn--outline btn--block">Crear mi perfil</a>
+            <button class="btn btn--outline btn--block" data-open-signup data-type="experto">Crear mi perfil</button>
           </article>
         </div>
       </div>
@@ -304,17 +328,17 @@
 
         <div class="grid grid--3">
           <figure class="card testimonial">
-            <div class="stars" aria-label="5 de 5 estrellas"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <div class="stars" role="img" aria-label="5 de 5 estrellas"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
             <blockquote>Por fin encontré a gente de mi nivel para jugar futsal cerca de casa.</blockquote>
             <figcaption>Ernesto R. · Persona</figcaption>
           </figure>
           <figure class="card testimonial">
-            <div class="stars" aria-label="5 de 5 estrellas"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <div class="stars" role="img" aria-label="5 de 5 estrellas"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
             <blockquote>Mis servicios llegan a personas que de verdad quieren coleccionar.</blockquote>
             <figcaption>Fabio P. · Negocio</figcaption>
           </figure>
           <figure class="card testimonial">
-            <div class="stars" aria-label="5 de 5 estrellas"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <div class="stars" role="img" aria-label="5 de 5 estrellas"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
             <blockquote>Recibo reservas con el temario listo y preparo mejor mis clases.</blockquote>
             <figcaption>Roly L. · Experto</figcaption>
           </figure>
@@ -329,25 +353,32 @@
 
         <div class="faq" id="faq">
           <div class="faq__item">
-            <button class="faq__q" aria-expanded="false" aria-controls="faq-1" id="faq-btn-1">¿Cuánto cuesta usar ConectaMás? <i class="fa-solid fa-plus"></i></button>
+            <button class="faq__q" aria-expanded="false" aria-controls="faq-1" id="faq-btn-1">¿Cuánto cuesta usar ConectaMás? <i class="fa-solid fa-plus" aria-hidden="true"></i></button>
             <div class="faq__a" id="faq-1" role="region" aria-labelledby="faq-btn-1" hidden><p>Para personas es gratis. Los negocios y expertos pueden elegir un plan según lo que necesiten.</p></div>
           </div>
           <div class="faq__item">
-            <button class="faq__q" aria-expanded="false" aria-controls="faq-2" id="faq-btn-2">¿Puedo ocultar mi ubicación exacta? <i class="fa-solid fa-plus"></i></button>
+            <button class="faq__q" aria-expanded="false" aria-controls="faq-2" id="faq-btn-2">¿Puedo ocultar mi ubicación exacta? <i class="fa-solid fa-plus" aria-hidden="true"></i></button>
             <div class="faq__a" id="faq-2" role="region" aria-labelledby="faq-btn-2" hidden><p>Sí. Tú decides cuándo compartirla y los demás solo verán una zona aproximada, no tu ubicación exacta.</p></div>
           </div>
           <div class="faq__item">
-            <button class="faq__q" aria-expanded="false" aria-controls="faq-3" id="faq-btn-3">¿Cómo se verifican los perfiles y las reseñas? <i class="fa-solid fa-plus"></i></button>
+            <button class="faq__q" aria-expanded="false" aria-controls="faq-3" id="faq-btn-3">¿Cómo se verifican los perfiles y las reseñas? <i class="fa-solid fa-plus" aria-hidden="true"></i></button>
             <div class="faq__a" id="faq-3" role="region" aria-labelledby="faq-btn-3" hidden><p>Enviamos un código a tu correo y a tu teléfono. Las reseñas solo las pueden dejar quienes asistieron a la actividad.</p></div>
           </div>
           <div class="faq__item">
-            <button class="faq__q" aria-expanded="false" aria-controls="faq-4" id="faq-btn-4">¿Cómo registro mi negocio o mi perfil de experto? <i class="fa-solid fa-plus"></i></button>
-            <div class="faq__a" id="faq-4" role="region" aria-labelledby="faq-btn-4" hidden><p>Crea tu cuenta, elige «Para negocios» o «Para expertos» y completa tu perfil. Si tienes dudas, escríbenos desde Contáctanos.</p></div>
+            <button class="faq__q" aria-expanded="false" aria-controls="faq-4" id="faq-btn-4">¿Cómo registro mi negocio o mi perfil de experto? <i class="fa-solid fa-plus" aria-hidden="true"></i></button>
+            <div class="faq__a" id="faq-4" role="region" aria-labelledby="faq-btn-4" hidden><p>Crea tu cuenta, elige «Negocio» o «Experto» como tipo de cuenta y completa tu perfil. Si tienes dudas, escríbenos desde Contáctanos.</p></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" aria-expanded="false" aria-controls="faq-5" id="faq-btn-5">¿Puedo cancelar mi participación en una actividad? <i class="fa-solid fa-plus" aria-hidden="true"></i></button>
+            <div class="faq__a" id="faq-5" role="region" aria-labelledby="faq-btn-5" hidden><p>Sí. Abre el detalle de la actividad en Explorar mapa y elige «Cancelar participación». Tu cupo quedará libre para otra persona.</p></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" aria-expanded="false" aria-controls="faq-6" id="faq-btn-6">¿Cómo reporto una actividad o un perfil inapropiado? <i class="fa-solid fa-plus" aria-hidden="true"></i></button>
+            <div class="faq__a" id="faq-6" role="region" aria-labelledby="faq-btn-6" hidden><p>Usa el botón «Reportar» del detalle de la actividad. El equipo revisa cada reporte y puede sancionar el contenido que incumpla las normas.</p></div>
           </div>
         </div>
       </div>
     </section>
-
 
     <section class="section section--gray" id="nosotros">
       <div class="container">
@@ -355,12 +386,12 @@
         <p class="section__subtitle">Estudiantes de la UPC detrás de ConectaMás.</p>
 
         <div class="grid grid--3 team">
-          <article class="card member"><span class="avatar" aria-hidden="true"><img src="./public/assets/images/Marcoandres.png" alt="Yo" width="600"></span><div><h3>Marcoandres Herrera Albites</h3><p class="small">U202518934</p><p class="small text-blue">Estudiante · UPC</p></div></article>
-          <article class="card member"><span class="avatar" aria-hidden="true"><img src="./public/assets/images/Sebastian.png" alt="Yo" width="600"></span><div><h3>Gino Torres Honores Pimentel</h3><p class="small">U202315369</p><p class="small text-blue">Estudiante · UPC</p></div></article>
-          <article class="card member"><span class="avatar" aria-hidden="true"><img src="./public/assets/images/Ayrton.png" alt="Yo" width="600"></span><div><h3>Ayrton Jhonny Quiroz Sucno</h3><p class="small">U20231B927</p><p class="small text-blue">Estudiante · UPC</p></div></article>
-          <article class="card member"><span class="avatar" aria-hidden="true"><img src="./public/assets/images/Denis.png" alt="Denis"></span><div><h3>Denis Anderson Saenz Espinoza</h3><p class="small">U20241G092</p><p class="small text-blue">Estudiante · UPC</p></div></article>
-          <article class="card member"><span class="avatar" aria-hidden="true">AQ</span><div><h3>Andre Sebastian Quispe Almonacid</h3><p class="small">U201815005</p><p class="small text-blue">Estudiante · UPC</p></div></article>
-          <article class="card member"><span class="avatar" aria-hidden="true"><img src="./public/assets/images/Jeffrey.png" alt="Jeffrey"></span><div><h3>Jeffrey Derick De la Cruz Torre</h3><p class="small">U202418952</p><p class="small text-blue">Estudiante · UPC</p></div></article>
+          <article class="card member"><span class="avatar"><img src="./public/assets/images/Marcoandres.png" alt="Foto de Marcoandres Herrera Albites" width="64" height="64"></span><div><h3>Marcoandres Herrera Albites</h3><p class="small">U202518934</p><p class="small text-blue">Estudiante · UPC</p></div></article>
+          <article class="card member"><span class="avatar"><img src="./public/assets/images/Sebastian.png" alt="Foto de Gino Torres Honores Pimentel" width="64" height="64"></span><div><h3>Gino Torres Honores Pimentel</h3><p class="small">U202315369</p><p class="small text-blue">Estudiante · UPC</p></div></article>
+          <article class="card member"><span class="avatar"><img src="./public/assets/images/Ayrton.png" alt="Foto de Ayrton Jhonny Quiroz Sucno" width="64" height="64"></span><div><h3>Ayrton Jhonny Quiroz Sucno</h3><p class="small">U20231B927</p><p class="small text-blue">Estudiante · UPC</p></div></article>
+          <article class="card member"><span class="avatar"><img src="./public/assets/images/Denis.png" alt="Foto de Denis Anderson Saenz Espinoza" width="64" height="64"></span><div><h3>Denis Anderson Saenz Espinoza</h3><p class="small">U20241G092</p><p class="small text-blue">Estudiante · UPC</p></div></article>
+          <article class="card member"><span class="avatar" role="img" aria-label="Iniciales de Andre Sebastian Quispe Almonacid">AQ</span><div><h3>Andre Sebastian Quispe Almonacid</h3><p class="small">U201815005</p><p class="small text-blue">Estudiante · UPC</p></div></article>
+          <article class="card member"><span class="avatar"><img src="./public/assets/images/Jeffrey.png" alt="Foto de Jeffrey Derick De la Cruz Torre" width="64" height="64"></span><div><h3>Jeffrey Derick De la Cruz Torre</h3><p class="small">U202418952</p><p class="small text-blue">Estudiante · UPC</p></div></article>
         </div>
       </div>
     </section>
@@ -368,7 +399,7 @@
     <section class="section section--white" id="contacto">
       <div class="container container--sm">
         <h2 class="section__title">Contáctanos</h2>
-        <p class="section__subtitle">Cuéntanos tu duda o idea y te respondemos pronto.</p>
+        <p class="section__subtitle">Cuéntanos tu duda, sugerencia o idea y te respondemos pronto.</p>
 
         <form class="card form" id="contactForm" novalidate>
           <div class="field">
@@ -387,7 +418,7 @@
             <small class="field__error" id="cMsgErr"></small>
           </div>
           <button type="submit" class="btn btn--primary btn--block">Enviar</button>
-          <p class="form__ok" id="contactOk" role="status" hidden><i class="fa-solid fa-circle-check"></i> ¡Gracias! Recibimos tu mensaje.</p>
+          <p class="form__ok" id="contactOk" role="status" hidden><i class="fa-solid fa-circle-check" aria-hidden="true"></i> ¡Gracias! Recibimos tu mensaje.</p>
         </form>
       </div>
     </section>
@@ -403,6 +434,126 @@
     </section>
   </main>
 
+  <!-- ============ EXPLORAR MAPA (US07, US08, US09, US10, US11, US12, US33, US39) ============ -->
+  <main id="explorar" class="view" tabindex="-1" hidden>
+    <section class="section section--gray">
+      <div class="container">
+        <h1 class="section__title">Explorar mapa</h1>
+        <p class="section__subtitle">Descubre actividades cerca de ti. Los datos son de ejemplo.</p>
+
+        <div class="explorer">
+          <aside class="card filters" aria-label="Filtros">
+            <div class="field">
+              <label for="fQ">Buscar</label>
+              <input type="search" id="fQ" placeholder="Busca hobbies, personas o lugares" autocomplete="off">
+            </div>
+            <div class="field">
+              <span class="label" id="fHobbyLbl">Hobby</span>
+              <div class="chips chips--left" id="fHobby" role="group" aria-labelledby="fHobbyLbl"></div>
+            </div>
+            <div class="field">
+              <label for="fDistrict">Distrito</label>
+              <select id="fDistrict"></select>
+            </div>
+            <div class="field">
+              <label for="fLevel">Nivel</label>
+              <select id="fLevel">
+                <option value="">Todos los niveles</option>
+                <option>Principiante</option>
+                <option>Intermedio</option>
+                <option>Avanzado</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fKm">Distancia</label>
+              <select id="fKm">
+                <option value="0">Cualquier distancia</option>
+                <option value="3">Hasta 3 km</option>
+                <option value="5">Hasta 5 km</option>
+                <option value="10">Hasta 10 km</option>
+              </select>
+            </div>
+            <button class="btn btn--outline btn--block" id="fReset" type="button">Limpiar filtros</button>
+            <button class="btn btn--primary btn--block" id="newActivity" type="button"><i class="fa-solid fa-plus" aria-hidden="true"></i>&nbsp;Crear actividad</button>
+          </aside>
+
+          <div class="explorer__main">
+            <div class="active-filters" id="activeFilters" aria-label="Filtros activos"></div>
+            <p class="chips__result" id="exCount" aria-live="polite"></p>
+            <div class="map-canvas map-grid" id="exMap" role="group" aria-label="Mapa de actividades">
+              <span class="map-canvas__you">Tú</span>
+            </div>
+            <div class="grid grid--2">
+              <div class="act-list" id="exList" aria-label="Resultados"></div>
+              <article class="card detail" id="exDetail" aria-live="polite" aria-label="Detalle de la actividad"></article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ PANEL DE NEGOCIOS (US19, US23, US24, US30, US41, US42) ============ -->
+  <main id="panel" class="view" tabindex="-1" hidden>
+    <section class="section section--gray">
+      <div class="container container--md">
+        <h1 class="section__title">Panel de negocios</h1>
+        <p class="section__subtitle">Resumen de tu desempeño. Datos de ejemplo.</p>
+
+        <div class="kpis">
+          <div class="card kpi"><strong>1 248</strong><span>Vistas</span></div>
+          <div class="card kpi"><strong>342</strong><span>Clics</span></div>
+          <div class="card kpi"><strong>57</strong><span>Reservas</span></div>
+          <div class="card kpi"><strong>4.8 <i class="fa-solid fa-star" aria-hidden="true"></i></strong><span>Valoración</span></div>
+        </div>
+
+        <div class="grid grid--2">
+          <div class="stack">
+            <section class="card" aria-labelledby="promoTitle">
+              <div class="row"><h2 class="h2" id="promoTitle">Promociones</h2></div>
+              <div id="promoList"></div>
+            </section>
+            <section class="card" aria-labelledby="revTitle">
+              <h2 class="h2" id="revTitle">Reseñas recientes</h2>
+              <div id="reviewList"></div>
+            </section>
+          </div>
+
+          <div class="stack">
+            <form class="card form" id="promoForm" novalidate>
+              <h2 class="h2">Crear promoción</h2>
+              <div class="field">
+                <label for="pTitle">Título</label>
+                <input type="text" id="pTitle" placeholder="Ej.: Clase de prueba gratis" required>
+                <small class="field__error" id="pTitleErr"></small>
+              </div>
+              <div class="field">
+                <label for="pHobby">Hobby</label>
+                <select id="pHobby"></select>
+              </div>
+              <div class="field">
+                <label for="pDistrict">Distrito</label>
+                <select id="pDistrict"></select>
+              </div>
+              <div class="field">
+                <label for="pDate">Programar publicación</label>
+                <input type="date" id="pDate">
+                <small class="hint">Si lo dejas vacío, se publica de inmediato.</small>
+              </div>
+              <p class="reach" id="pReach" aria-live="polite"></p>
+              <button type="submit" class="btn btn--primary btn--block">Publicar</button>
+            </form>
+
+            <section class="card" aria-labelledby="demTitle">
+              <h2 class="h2" id="demTitle">Demanda por zona</h2>
+              <p class="hint" id="demHint"></p>
+              <div class="bars" id="demBars"></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer class="footer">
     <div class="container footer__grid">
@@ -416,13 +567,13 @@
       <div>
         <h4>Producto</h4>
         <a href="#como-funciona">Cómo funciona</a>
-        <a href="#mapa">Mapa</a>
+        <a href="#explorar">Mapa</a>
         <a href="#planes">Planes</a>
       </div>
       <div>
         <h4>Negocios</h4>
         <a href="#negocios">Para negocios</a>
-        <a href="#negocios">Para expertos</a>
+        <a href="#panel">Panel de negocios</a>
       </div>
       <div>
         <h4>Ayuda</h4>
@@ -431,17 +582,58 @@
       </div>
       <div>
         <h4>Legal</h4>
-        <a href="#inicio">Términos</a>
-        <a href="#inicio">Privacidad</a>
+        <a href="#" data-legal="terminos">Términos</a>
+        <a href="#" data-legal="privacidad">Privacidad</a>
       </div>
     </div>
     <p class="footer__copy">© 2026 ConectaMás · Proyecto académico UPC · IHC y Tecnologías Móviles (NRC 6342)</p>
   </footer>
 
-  <dialog class="modal" id="signupModal" aria-labelledby="signupTitle">
-    <form class="form" id="signupForm" method="dialog" novalidate>
-      <button type="button" class="modal__close" id="signupClose" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
-      <h2 id="signupTitle" class="h1">Crea tu cuenta</h2>
+  <!-- ============ AUTENTICACIÓN (US01, US02, US03, US31) ============ -->
+  <dialog class="modal" id="authModal" aria-labelledby="authTitle">
+    <button type="button" class="modal__close" id="authClose" aria-label="Cerrar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    <h2 id="authTitle" class="h1" tabindex="-1">ConectaMás</h2>
+
+    <form class="form" data-step="login" novalidate>
+      <p class="hint">Inicia sesión para unirte, reservar y crear actividades.</p>
+      <div class="field">
+        <label for="lEmail">Correo</label>
+        <input type="email" id="lEmail" placeholder="nombre@correo.com" autocomplete="email" required>
+        <small class="field__error" id="lEmailErr"></small>
+      </div>
+      <div class="field">
+        <label for="lPass">Contraseña</label>
+        <input type="password" id="lPass" placeholder="Tu contraseña" autocomplete="current-password" required>
+        <small class="field__error" id="lPassErr"></small>
+      </div>
+      <button type="button" class="link-btn" data-goto="forgot">¿Olvidaste tu contraseña?</button>
+      <button type="submit" class="btn btn--primary btn--block">Iniciar sesión</button>
+      <div class="divider">o</div>
+      <button type="button" class="btn btn--google btn--block" data-google><i class="fa-brands fa-google" aria-hidden="true"></i>&nbsp;Continuar con Google</button>
+      <p class="hint">¿No tienes cuenta? <button type="button" class="link-btn" data-goto="signup">Crear cuenta</button></p>
+    </form>
+
+    <form class="form" data-step="forgot" novalidate hidden>
+      <p class="hint">Escribe tu correo y te enviaremos un enlace para crear una contraseña nueva.</p>
+      <div class="field">
+        <label for="fgEmail">Correo</label>
+        <input type="email" id="fgEmail" placeholder="nombre@correo.com" autocomplete="email" required>
+        <small class="field__error" id="fgEmailErr"></small>
+      </div>
+      <button type="submit" class="btn btn--primary btn--block">Enviar enlace</button>
+      <p class="form__ok" id="fgOk" role="status" hidden><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Si el correo existe, te enviamos un enlace.</p>
+      <button type="button" class="link-btn" data-goto="login">Volver a iniciar sesión</button>
+    </form>
+
+    <form class="form" data-step="signup" novalidate hidden>
+      <fieldset class="types">
+        <legend>Tipo de cuenta</legend>
+        <div class="types__row">
+          <label><input type="radio" name="accType" value="persona" checked> Persona</label>
+          <label><input type="radio" name="accType" value="negocio"> Negocio</label>
+          <label><input type="radio" name="accType" value="experto"> Experto</label>
+        </div>
+      </fieldset>
       <div class="field">
         <label for="sName">Nombre completo</label>
         <input type="text" id="sName" placeholder="Escribe aquí" autocomplete="name" required>
@@ -462,25 +654,101 @@
         <input type="password" id="sPass2" placeholder="Repite tu contraseña" autocomplete="new-password" required>
         <small class="field__error" id="sPass2Err"></small>
       </div>
+      <div class="field">
+        <label class="check"><input type="checkbox" id="sTerms"> <span>Acepto los <a href="#" data-legal="terminos">Términos</a> y la <a href="#" data-legal="privacidad">Política de privacidad</a>.</span></label>
+        <small class="field__error" id="sTermsErr"></small>
+      </div>
       <button type="submit" class="btn btn--primary btn--block">Crear cuenta</button>
-      <p class="form__ok" id="signupOk" role="status" hidden><i class="fa-solid fa-circle-check"></i> ¡Listo! Tu cuenta de ejemplo fue creada.</p>
+      <div class="divider">o</div>
+      <button type="button" class="btn btn--google btn--block" data-google><i class="fa-brands fa-google" aria-hidden="true"></i>&nbsp;Continuar con Google</button>
+      <p class="hint">¿Ya tienes cuenta? <button type="button" class="link-btn" data-goto="login">Iniciar sesión</button></p>
+    </form>
+
+    <form class="form" data-step="verify" novalidate hidden>
+      <p class="hint">Enviamos un código de 6 dígitos a <strong id="vMail">tu correo</strong> y a tu teléfono. En esta demo sirve cualquier código de 6 dígitos.</p>
+      <div class="field">
+        <label for="vCode">Código de verificación</label>
+        <input type="text" id="vCode" class="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000" required>
+        <small class="field__error" id="vCodeErr"></small>
+      </div>
+      <button type="submit" class="btn btn--primary btn--block">Verificar cuenta</button>
+      <button type="button" class="link-btn" id="vResend">Reenviar código</button>
+    </form>
+
+    <form class="form" data-step="hobbies" novalidate hidden>
+      <p class="hint">Elige al menos 3 hobbies para recibir sugerencias a tu medida.</p>
+      <div class="field" id="hobField">
+        <div class="picks" id="picks" role="group" aria-label="Hobbies"></div>
+        <small class="field__error" id="hobErr"></small>
+      </div>
+      <button type="submit" class="btn btn--primary btn--block">Continuar</button>
+    </form>
+
+    <div class="form" data-step="done" hidden>
+      <p class="form__ok" role="status"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> <span id="doneMsg">¡Listo!</span></p>
+      <p class="hint">Tu cuenta de ejemplo fue creada. ¿Qué quieres hacer primero?</p>
+      <button type="button" class="btn btn--primary btn--block" id="doneGo">Ver actividades cerca de mí</button>
+    </div>
+  </dialog>
+
+  <!-- ============ CREAR ACTIVIDAD (US11) ============ -->
+  <dialog class="modal" id="activityModal" aria-labelledby="actTitle">
+    <button type="button" class="modal__close" id="actClose" aria-label="Cerrar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    <h2 id="actTitle" class="h1">Crear actividad</h2>
+    <form class="form" id="activityForm" novalidate>
+      <div class="field">
+        <label for="aTitle">Título</label>
+        <input type="text" id="aTitle" placeholder="Ej.: Futsal 5v5" required>
+        <small class="field__error" id="aTitleErr"></small>
+      </div>
+      <div class="field"><label for="aHobby">Hobby</label><select id="aHobby"></select></div>
+      <div class="field"><label for="aLevel">Nivel</label>
+        <select id="aLevel"><option>Principiante</option><option>Intermedio</option><option>Avanzado</option></select>
+      </div>
+      <div class="field"><label for="aDistrict">Distrito</label><select id="aDistrict"></select></div>
+      <div class="field">
+        <label for="aPlace">Lugar</label>
+        <input type="text" id="aPlace" placeholder="Ej.: Parque Kennedy" required>
+        <small class="field__error" id="aPlaceErr"></small>
+      </div>
+      <div class="field">
+        <label for="aWhen">Fecha y hora</label>
+        <input type="datetime-local" id="aWhen" required>
+        <small class="field__error" id="aWhenErr"></small>
+      </div>
+      <div class="field">
+        <label for="aCap">Cupos</label>
+        <input type="number" id="aCap" min="2" max="100" value="10" required>
+        <small class="field__error" id="aCapErr"></small>
+      </div>
+      <button type="submit" class="btn btn--primary btn--block">Publicar actividad</button>
     </form>
   </dialog>
 
-  <!-- Google Maps: cambia el lugar según el botón elegido -->
-  <script>
-    (function () {
-      var gmap = document.getElementById('gmap');
-      var tabs = document.querySelectorAll('.map-embed__tabs .chip');
-      tabs.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          tabs.forEach(function (b) { b.classList.remove('is-active'); });
-          btn.classList.add('is-active');
-          gmap.src = 'https://www.google.com/maps?q=' + encodeURIComponent(btn.dataset.place) + '&output=embed';
-        });
-      });
-    })();
-  </script>
+  <!-- ============ LEGAL ============ -->
+  <dialog class="modal" id="legalModal" aria-labelledby="legalTitle">
+    <button type="button" class="modal__close" id="legalClose" aria-label="Cerrar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    <h2 id="legalTitle" class="h1"></h2>
+    <div class="form" id="legalBody"></div>
+  </dialog>
+
+  <!-- ============ ACCESIBILIDAD (US45) ============ -->
+  <div class="a11y">
+    <div class="a11y__panel card" id="a11yPanel" role="group" aria-label="Opciones de accesibilidad" hidden>
+      <div class="a11y__row"><span>Tamaño del texto</span>
+        <span>
+          <button type="button" class="btn btn--outline btn--sm" data-a11y="smaller" aria-label="Reducir texto">A−</button>
+          <button type="button" class="btn btn--outline btn--sm" data-a11y="bigger" aria-label="Aumentar texto">A+</button>
+        </span>
+      </div>
+      <button type="button" class="btn btn--outline btn--sm btn--block" data-a11y="dark" aria-pressed="false">Modo oscuro</button>
+      <button type="button" class="btn btn--outline btn--sm btn--block" data-a11y="hc" aria-pressed="false">Alto contraste</button>
+      <button type="button" class="link-btn" data-a11y="reset">Restablecer</button>
+    </div>
+    <button type="button" class="a11y__btn" id="a11yBtn" aria-expanded="false" aria-controls="a11yPanel" aria-label="Opciones de accesibilidad"><i class="fa-solid fa-universal-access" aria-hidden="true"></i></button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="./public/assets/scripts/main.js"></script>
 </body>
